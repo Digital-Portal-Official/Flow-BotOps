@@ -1,0 +1,35 @@
+.publicPage {max-width:1180px;margin:auto;padding:0 clamp(18px,4vw,56px) 54px}
+.publicPage > header {padding:24px 0;border-bottom:1px solid var(--stroke)}
+.publicPage > header>a {color:var(--text);text-decoration:none}
+.publicPage nav,.publicPage nav a,.lesson>span,.guideActions {display:flex;align-items:center;gap:9px}
+.publicPage header nav {gap:22px}
+.publicPage main {margin-top:36px}
+.lesson>span {color:var(--blue);font-weight:600;font-size:13px}
+.guide h2 {font-size:22px;letter-spacing:-.65px}
+.walkthrough {background:white;border:1px solid var(--stroke);border-radius:14px;overflow:hidden}
+.guide,.publicPage main>h1 {max-width:830px;margin-inline:auto}
+.content .guide {margin-inline:0}
+.walkthrough {margin:20px 0 34px}
+.walkthrough nav {display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:var(--surface)}
+.walkthrough nav button {background:none;border-radius:0;border-bottom:2px solid var(--stroke);color:var(--muted);padding:16px 6px}
+.walkthrough nav button:hover,.walkthrough nav [aria-current] {background:#e6efff;border-bottom-color:var(--blue);color:#1746ae}
+.walkthrough nav button:focus-visible {outline-offset:-4px}
+.lesson {padding:26px}
+.lesson h2 {margin-top:14px}
+.lesson p {margin-bottom:0;max-width:70ch}
+.lesson strong {display:block;color:#184479;font-size:13px;margin-top:14px}
+.guideActions {justify-content:space-between;padding:0 26px 22px}
+.guide details {border-bottom:1px solid var(--stroke)}
+.guide summary {cursor:pointer;font-weight:550;padding:16px 0}
+.guide details p {margin-top:0}
+@media(max-width:600px) {
+  .publicPage header nav {gap:12px}
+  .publicPage .brand {font-size:17px;gap:5px}
+  .publicPage .brand svg {width:24px}
+  .publicPage main {margin-top:20px}
+  .walkthrough nav {grid-template-columns:1fr 1fr}
+  .walkthrough nav button {padding:12px 4px}
+  .lesson {padding:18px}
+  .guideActions {padding:0 12px 16px}
+  .guideActions button {padding-inline:8px}
+}

@@ -1,0 +1,25 @@
+[Unit]
+Description=Flow BotOps read-only website
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=flow-showcase
+WorkingDirectory=/opt/flow-showcase/backend
+ExecStart=/usr/bin/node src/server.js
+Restart=on-failure
+RestartSec=5s
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+CapabilityBoundingSet=
+RestrictSUIDSGID=true
+MemoryMax=512M
+TasksMax=80
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

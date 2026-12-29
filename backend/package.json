@@ -1,0 +1,40 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "node check.js",
+    "start": "node src/server.js",
+    "build": "node build.js",
+    "runner": "node runner.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@inquirer/password": "^4.0.23",
+    "argon2": "^0.45.3",
+    "bullmq": "^6.9.0",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^18.0.10",
+    "esbuild": "^0.28.2",
+    "express": "^5.3.0",
+    "helmet": "^9.0.0",
+    "ioredis": "^6.2.0",
+    "jsonwebtoken": "^9.0.3",
+    "lucide-react": "^1.95.0",
+    "mongoose": "^9.13.6",
+    "otpauth": "^9.6.0",
+    "qrcode-terminal": "^0.12.0",
+    "qrcode.react": "^4.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1",
+    "prettier": "3.10.3"
+  }
+}

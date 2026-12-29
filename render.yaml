@@ -1,0 +1,39 @@
+services:
+  - type: keyvalue
+    name: flow-botops-sessions
+    plan: free
+    region: frankfurt
+    ipAllowList: []
+    maxmemoryPolicy: noeviction
+  - type: web
+    name: flow-botops-demo
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: cd backend && npm ci --omit=dev && npm run build
+    startCommand: cd backend && npm start
+    healthCheckPath: /health/ready
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: BOTOPS_DEMO
+        value: "0"
+      - key: FLOW_MANAGED_PROXY
+        value: "1"
+      - key: FLOW_MONGO_URI
+        sync: false
+      - key: FLOW_REDIS_URL
+        fromService:
+          type: keyvalue
+          name: flow-botops-sessions
+          property: connectionString
+      - key: FLOW_DEMO_PASSWORD
+        sync: false
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: FLOW_MFA_BASE64
+        generateValue: true

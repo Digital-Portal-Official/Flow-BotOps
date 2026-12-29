@@ -1,0 +1,35 @@
+name: Dependency review
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        directory: [backend, worker]
+    defaults:
+      run:
+        working-directory: ${{ matrix.directory }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm audit --audit-level=high
+      - run: npm sbom --sbom-format cyclonedx > sbom.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sbom-${{ matrix.directory }}
+          path: ${{ matrix.directory }}/sbom.json
+      - if: matrix.directory == 'backend'
+        run: npm run build && node testRBAC.js && node testMFA.js
+      - if: matrix.directory == 'worker'
+        run: docker build -t flow-local:ci .
+      - if: matrix.directory == 'worker'
+        uses: aquasecurity/trivy-action@0.33.1
+        with:
+          image-ref: flow-local:ci
+          severity: HIGH,CRITICAL
+          exit-code: '1'
