@@ -1,4 +1,7 @@
 # Flow BotOps
+
+**[Open the live demo](https://flow-botops-demo.onrender.com/)** — Explore recorded automation runs in the read-only dashboard.
+
 For the separate read-only company website configuration, see [Website handover](docs/Website.md). Website visitors see actual recorded synthetic results through the dashboard. Staff operations stay private.
 Muhammad Saad Malik · Cyber Security internship · Product 12/14
 
